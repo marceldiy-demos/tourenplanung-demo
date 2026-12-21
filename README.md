@@ -231,6 +231,6 @@ GUI pflegen oder aus Excel importieren.
 
 ## Lizenz
 
-Proprietär – „Alle Rechte vorbehalten" (siehe [`LICENSE`](LICENSE)). Verwendete
+MIT-Lizenz (siehe [`LICENSE`](LICENSE)). Verwendete
 Open-Source-Komponenten stehen unter ihren jeweiligen Lizenzen. Kartendaten
 © OpenStreetMap-Mitwirkende (ODbL), Basemap-Kacheln © CARTO.

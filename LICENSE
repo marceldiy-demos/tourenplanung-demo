@@ -1,22 +1,24 @@
-OpenTour
-Copyright (c) 2026 MarcelDIY. Alle Rechte vorbehalten.
+MIT License
 
-Proprietäre Software – Lizenzvereinbarung
-=========================================
+Copyright (c) 2026 MarcelDIY
 
-Diese Software „OpenTour" (Quellcode, Skripte, Konfiguration, Dokumentation und
-Grafiken) ist urheberrechtlich geschützt und geistiges Eigentum von MarcelDIY.
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
 
-Ohne ausdrückliche schriftliche Genehmigung des Urhebers ist es nicht gestattet,
-die Software oder Teile davon zu vervielfältigen, zu verbreiten, öffentlich
-zugänglich zu machen, zu verkaufen, zu vermieten, zu unterlizenzieren oder daraus
-abgeleitete Werke zu erstellen. Die Nutzung erfolgt ausschließlich im vom Urheber
-genehmigten Rahmen.
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
 
-Keine Gewährleistung
---------------------
-Die Software wird „wie besehen" ohne jegliche Gewährleistung bereitgestellt. Der
-Urheber haftet nicht für Schäden, die aus der Nutzung entstehen.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
 
 Verwendete Open-Source-Komponenten
 ----------------------------------
@@ -30,5 +32,3 @@ obigen Bedingungen gelten nur für die eigenen Werkanteile von MarcelDIY:
   - Leaflet ...................... BSD 2-Clause
   - Kartendaten .................. © OpenStreetMap-Mitwirkende (ODbL)
   - Basemap-Kacheln .............. © CARTO
-
-Kontakt: MarcelDIY

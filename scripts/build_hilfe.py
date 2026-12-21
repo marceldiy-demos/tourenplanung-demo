@@ -278,7 +278,7 @@ def main():
 <div class="inner">
 {body}
 </div>
-<footer>OpenTour · © 2026 MarcelDIY · Alle Rechte vorbehalten.</footer>
+<footer>OpenTour · © 2026 MarcelDIY · MIT-Lizenz.</footer>
 </main>
 </div>
 <a href="#seitenanfang" id="nach-oben" title="Nach oben">↑</a>

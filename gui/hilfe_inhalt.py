@@ -87,12 +87,10 @@ def expandiere_bilder(html: str, renderer) -> str:
 LIZENZ_HTML = """
 <h2>C · Lizenz</h2>
 <p><b>OpenTour</b><br>
-Copyright © 2026 <b>MarcelDIY</b>. Alle Rechte vorbehalten.</p>
-<p>Diese Software (Quellcode, Skripte, Konfiguration, Dokumentation und Grafiken) ist
-urheberrechtlich geschützt und geistiges Eigentum von <b>MarcelDIY</b>.
-Vervielfältigung, Verbreitung, öffentliche Zugänglichmachung, Verkauf, Vermietung,
-Unterlizenzierung oder das Erstellen abgeleiteter Werke sind nur mit ausdrücklicher
-schriftlicher Genehmigung des Urhebers gestattet.</p>
+Copyright © 2026 <b>MarcelDIY</b>. Veröffentlicht unter der <b>MIT-Lizenz</b>.</p>
+<p>Die Software darf frei genutzt, kopiert, verändert, veröffentlicht und weitergegeben
+werden, sofern der Copyright-Hinweis und der Lizenztext (Datei <code>LICENSE</code>)
+erhalten bleiben.</p>
 <p><i>Keine Gewährleistung:</i> Die Software wird „wie besehen“ ohne Gewährleistung
 bereitgestellt. Der Urheber haftet nicht für Schäden aus der Nutzung.</p>
 <p class="klein">Verwendete Open-Source-Komponenten (jeweils eigene Lizenz): Google OR-Tools
