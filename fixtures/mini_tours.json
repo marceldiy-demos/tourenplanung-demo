@@ -1,0 +1,281 @@
+{
+  "meta": {
+    "beschreibung": "Render-Fixture: 2 Beispieltouren mit Split-Kunde (c:8 in beiden) und Sync (s:1 Abgabe+Annahme). Zeiten kumuliert inkl. 3 min Haltezeit.",
+    "tour_start_sek": 28800,
+    "haltezeit_sek": 180
+  },
+  "depot": {
+    "key": "depot",
+    "name": "Zentrale (Beispiel)",
+    "lat": 52.5200,
+    "lon": 13.4050
+  },
+  "touren": [
+    {
+      "tour_id": 1,
+      "vehicle_id": 3,
+      "vehicle_name": "Gross-1",
+      "farbe": "#e6194B",
+      "fahrzeit_sek": 1730,
+      "distanz_m": 24009,
+      "stopps": [
+        {
+          "seq": 0,
+          "stop_typ": "depot",
+          "ref_key": "depot",
+          "name": "Zentrale (Beispiel)",
+          "adresse": "Gewerbestraße 1, 10115 Musterstadt",
+          "lat": 52.5200,
+          "lon": 13.4050,
+          "ankunft_sek": 28800,
+          "abfahrt_sek": 28800,
+          "ladung_nach": 53
+        },
+        {
+          "seq": 1,
+          "stop_typ": "kunde",
+          "ref_key": "c:2",
+          "name": "Kunde Beispielort B",
+          "adresse": "Musterstr. 5, 10115 Musterstadt",
+          "lat": 52.5292,
+          "lon": 13.4006,
+          "ankunft_sek": 28908,
+          "abfahrt_sek": 29088,
+          "ladung_nach": 41
+        },
+        {
+          "seq": 2,
+          "stop_typ": "kunde",
+          "ref_key": "c:8",
+          "name": "Kunde Beispielort H",
+          "adresse": "Musterstr. 2, 10115 Musterstadt",
+          "lat": 52.5757,
+          "lon": 13.4696,
+          "ankunft_sek": 29810,
+          "abfahrt_sek": 29990,
+          "ladung_nach": 29
+        },
+        {
+          "seq": 3,
+          "stop_typ": "sync_abgabe",
+          "ref_key": "s:1",
+          "name": "Übergabepunkt A",
+          "adresse": "Übergabepunkt A (Beispiel)",
+          "lat": 52.5577,
+          "lon": 13.4416,
+          "ankunft_sek": 30276,
+          "abfahrt_sek": 30456,
+          "ladung_nach": 9
+        },
+        {
+          "seq": 4,
+          "stop_typ": "kunde",
+          "ref_key": "c:5",
+          "name": "Kunde Beispielort E",
+          "adresse": "Musterstr. 22, 10115 Musterstadt",
+          "lat": 52.5617,
+          "lon": 13.4466,
+          "ankunft_sek": 30514,
+          "abfahrt_sek": 30694,
+          "ladung_nach": 0
+        },
+        {
+          "seq": 5,
+          "stop_typ": "depot",
+          "ref_key": "depot",
+          "name": "Zentrale (Beispiel)",
+          "adresse": "Gewerbestraße 1, 10115 Musterstadt",
+          "lat": 52.5200,
+          "lon": 13.4050,
+          "ankunft_sek": 31250,
+          "abfahrt_sek": 31250,
+          "ladung_nach": 0
+        }
+      ],
+      "geometrie": [
+        [
+          52.5200,
+          13.4050
+        ],
+        [
+          52.5292,
+          13.4006
+        ],
+        [
+          52.5757,
+          13.4696
+        ],
+        [
+          52.5577,
+          13.4416
+        ],
+        [
+          52.5617,
+          13.4466
+        ],
+        [
+          52.5200,
+          13.4050
+        ]
+      ],
+      "geometrie_fallback": true
+    },
+    {
+      "tour_id": 2,
+      "vehicle_id": 2,
+      "vehicle_name": "Mittel-1",
+      "farbe": "#3cb44b",
+      "fahrzeit_sek": 7529,
+      "distanz_m": 104570,
+      "stopps": [
+        {
+          "seq": 0,
+          "stop_typ": "depot",
+          "ref_key": "depot",
+          "name": "Zentrale (Beispiel)",
+          "adresse": "Gewerbestraße 1, 10115 Musterstadt",
+          "lat": 52.5200,
+          "lon": 13.4050,
+          "ankunft_sek": 28800,
+          "abfahrt_sek": 28800,
+          "ladung_nach": 56
+        },
+        {
+          "seq": 1,
+          "stop_typ": "kunde",
+          "ref_key": "c:1",
+          "name": "Kunde Beispielort A",
+          "adresse": "Musterstr. 12, 10115 Musterstadt",
+          "lat": 52.5115,
+          "lon": 13.3901,
+          "ankunft_sek": 28944,
+          "abfahrt_sek": 29124,
+          "ladung_nach": 46
+        },
+        {
+          "seq": 2,
+          "stop_typ": "kunde",
+          "ref_key": "c:3",
+          "name": "Kunde Beispielort C",
+          "adresse": "Musterstr. 3, 10115 Musterstadt",
+          "lat": 52.4913,
+          "lon": 13.3946,
+          "ankunft_sek": 29353,
+          "abfahrt_sek": 29533,
+          "ladung_nach": 38
+        },
+        {
+          "seq": 3,
+          "stop_typ": "sync_annahme",
+          "ref_key": "s:1",
+          "name": "Übergabepunkt A",
+          "adresse": "Übergabepunkt A (Beispiel)",
+          "lat": 52.5577,
+          "lon": 13.4416,
+          "ankunft_sek": 30351,
+          "abfahrt_sek": 30531,
+          "ladung_nach": 58
+        },
+        {
+          "seq": 4,
+          "stop_typ": "kunde",
+          "ref_key": "c:7",
+          "name": "Kunde Beispielort G",
+          "adresse": "Musterstr. 7, 10115 Musterstadt",
+          "lat": 52.3927,
+          "lon": 13.5216,
+          "ankunft_sek": 32469,
+          "abfahrt_sek": 32649,
+          "ladung_nach": 38
+        },
+        {
+          "seq": 5,
+          "stop_typ": "kunde",
+          "ref_key": "c:6",
+          "name": "Kunde Beispielort F",
+          "adresse": "Musterstr. 40, 10115 Musterstadt",
+          "lat": 52.5167,
+          "lon": 13.3276,
+          "ankunft_sek": 34626,
+          "abfahrt_sek": 34806,
+          "ladung_nach": 27
+        },
+        {
+          "seq": 6,
+          "stop_typ": "kunde",
+          "ref_key": "c:8",
+          "name": "Kunde Beispielort H",
+          "adresse": "Musterstr. 2, 10115 Musterstadt",
+          "lat": 52.5757,
+          "lon": 13.4696,
+          "ankunft_sek": 36027,
+          "abfahrt_sek": 36207,
+          "ladung_nach": 15
+        },
+        {
+          "seq": 7,
+          "stop_typ": "kunde",
+          "ref_key": "c:4",
+          "name": "Kunde Beispielort D",
+          "adresse": "Musterstr. 9, 10115 Musterstadt",
+          "lat": 52.5207,
+          "lon": 13.4846,
+          "ankunft_sek": 36833,
+          "abfahrt_sek": 37013,
+          "ladung_nach": 0
+        },
+        {
+          "seq": 8,
+          "stop_typ": "depot",
+          "ref_key": "depot",
+          "name": "Zentrale (Beispiel)",
+          "adresse": "Gewerbestraße 1, 10115 Musterstadt",
+          "lat": 52.5200,
+          "lon": 13.4050,
+          "ankunft_sek": 37589,
+          "abfahrt_sek": 37589,
+          "ladung_nach": 0
+        }
+      ],
+      "geometrie": [
+        [
+          52.5200,
+          13.4050
+        ],
+        [
+          52.5115,
+          13.3901
+        ],
+        [
+          52.4913,
+          13.3946
+        ],
+        [
+          52.5577,
+          13.4416
+        ],
+        [
+          52.3927,
+          13.5216
+        ],
+        [
+          52.5167,
+          13.3276
+        ],
+        [
+          52.5757,
+          13.4696
+        ],
+        [
+          52.5207,
+          13.4846
+        ],
+        [
+          52.5200,
+          13.4050
+        ]
+      ],
+      "geometrie_fallback": true
+    }
+  ]
+}

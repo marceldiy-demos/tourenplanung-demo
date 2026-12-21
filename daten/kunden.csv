@@ -1,0 +1,13 @@
+kundennr,name,strasse,plz,ort,bedarf,prio,split,split_teil1,split_teil2,lat,lon,zeitfenster_von,zeitfenster_bis,fix_ankunft,spielraum_min
+K0001,Beispiel Handel GmbH,Musterstraße 1,10115,Musterstadt,4,1,,,,52.5300,13.3850,,,,
+K0002,Demo Werkstatt UG,Beispielweg 12,10247,Musterstadt,3,2,,,,52.5150,13.4540,,,,
+K0003,Test Logistik OHG,Hauptstraße 5,10967,Beispielhausen,2,1,,,,52.4900,13.4030,,,,
+K0004,Muster Baustoffe KG,Ringstraße 8,12045,Beispielhausen,1,3,,,,52.4810,13.4350,,,,
+K0005,Probe Getränke GmbH,Bahnweg 3,10405,Musterdorf,4,1,,,,52.5400,13.4240,,,,
+K0006,Beispiel Metall AG,Feldstraße 22,10585,Musterdorf,3,2,,,,52.5160,13.3050,,,,
+K0007,Demo Elektro GmbH,Gartenstraße 7,10999,Beispielheim,2,2,,,,52.4990,13.4200,,,,
+K0008,Test Möbel UG,Lindenweg 4,13187,Beispielheim,1,1,,,,52.5690,13.4020,,,,
+K0009,Muster Farben OHG,Am Berg 9,10787,Musterbach,3,1,,,,52.5030,13.3400,,,,
+K0010,Probe Sanitär GmbH,Talstraße 14,12157,Musterbach,2,3,,,,52.4560,13.3320,,,,
+K0011,Beispiel Reifen KG,Waldstraße 2,10555,Musteringen,1,2,,,,52.5230,13.3300,,,,
+K0012,Demo Papier GmbH,Wiesenweg 18,13353,Musteringen,4,1,,,,52.5450,13.3600,,,,

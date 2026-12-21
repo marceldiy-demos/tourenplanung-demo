@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=OpenTour
+GenericName=Tourenplanung
+Comment=Liefertouren planen: Kunden, Routen, Gantt und Dashboard
+# Pfade an die eigene Installation anpassen (absoluter Pfad zum Repo):
+Exec=python3 "/PFAD/ZU/OpenTour/gui/app_gui.py"
+Path=/PFAD/ZU/OpenTour
+Icon=/PFAD/ZU/OpenTour/gui/logo.png
+Terminal=false
+Categories=Office;
+Keywords=Tour;Route;Logistik;Planung;VRP;
+StartupNotify=true
+StartupWMClass=opentour

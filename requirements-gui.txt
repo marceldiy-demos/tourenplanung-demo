@@ -1,0 +1,28 @@
+# Host-Abhängigkeiten der Desktop-GUI – NICHT die des Containers.
+#
+# WARUM ES DIESE DATEI GIBT: requirements.txt ist die Liste des Docker-Images (Solver, Import,
+# Matrix) und sagt das in Zeile 1 auch selbst. Die README hat den Windows-Nutzer trotzdem mit
+# genau dieser Container-Liste in die GUI-Installation geschickt – und PySide6 steht dort
+# nicht. Jeder Windows-Start endete deshalb in:
+#     ModuleNotFoundError: No module named 'PySide6'
+# Unter Linux fällt das nie auf, weil PySide6 dort aus den Distro-Paketen kommt (dnf/apt).
+#
+# OR-Tools und psycopg gehören NICHT hierher: Die GUI importiert weder common/vrp.py noch
+# common/db.py (gemessen, nicht vermutet) – gerechnet wird im Container. Das spart auf dem
+# Arbeitsplatz ein ~100 MB großes Rad.
+#
+# Installation:  pip install -r requirements-gui.txt
+# (scripts\start-gui.bat macht das unter Windows beim ersten Start von selbst.)
+
+# Das METAPAKET, nicht PySide6-Essentials: Die Karte und der Routen-Editor brauchen
+# QtWebEngine (gui/routen_editor.py), und das steckt in PySide6-Addons.
+PySide6>=6.5,<7
+
+# ⚠ NICHT VERGESSEN – hier fehlte requests zuerst, und der Fehler wäre BÖSER gewesen als der
+# PySide6-Fehler: Die GUI importiert common/editor.py erst SPÄT (in der Methode, nicht im
+# Kopf). Sie wäre also normal gestartet und erst beim Öffnen des Routen-Editors abgestürzt.
+# Gebraucht für die Straßen-Geometrie nach jedem Eingriff (editor.geometrie_neu → OSRM).
+requests>=2.31
+
+reportlab>=4.0      # Routen-PDFs und die Ausgabedokumente je Fahrer laufen auf dem HOST
+openpyxl>=3.1       # Excel-Import in den Stammdaten

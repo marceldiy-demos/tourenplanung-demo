@@ -1,0 +1,87 @@
+# docker-compose.yml – drei Services: db (PostGIS), osrm (Fahrzeiten), app (Agenten).
+# SELinux-Volume-Labels ':z' für Fedora (Docker Desktop unter Windows ignoriert sie).
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_DB: ${DB_NAME:-tourenplanung}
+      POSTGRES_USER: ${DB_USER:-app}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-change_me}
+    ports:
+      - "${DB_PORT_HOST:-5433}:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+      - ./db/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:z
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-app} -d ${DB_NAME:-tourenplanung}"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  osrm:
+    image: osrm/osrm-backend:v5.25.0
+    # --max-table-size 1000: Standard 100 reicht für ~255 Punkte nicht (Table-API).
+    # OSRM_DATA (in .env) wählt den Extrakt ohne Compose-Änderung, z. B. für eine größere
+    # oder zusammengeführte Region (siehe scripts/osrm_prepare.sh --merge).
+    command: >
+      osrm-routed --algorithm mld --max-table-size 1000
+      /data/${OSRM_DATA:-berlin-latest}.osrm
+    volumes:
+      - ./osrm:/data:z
+    ports:
+      - "${OSRM_PORT_HOST:-5000}:5000"
+    # OSRM-Image ist minimal (kein wget/curl) → TCP-Connect via bash /dev/tcp.
+    # Inhaltliche Routenprüfung macht der Orchestrator (common/osrm.healthy()).
+    healthcheck:
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/5000"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+
+  app:
+    build:
+      context: .
+      dockerfile: app.Dockerfile
+    # DER CONTAINER LÄUFT ALS DER MENSCH, DEM DAS PROJEKT GEHÖRT – nicht als root.
+    #
+    # Ohne diese Zeile lief er als root und schrieb in den Bind-Mount `.:/app`. Alles, was er
+    # dort NEU anlegte, gehörte danach root:root: dashboard.html, karte.html, report.md,
+    # verbesserungen.json, .eingabe_stand.json, jedes tour_*.pdf. Die GUI läuft als normaler
+    # Nutzer und konnte diese Dateien nicht mehr überschreiben:
+    #   [FEHLER] Eingabe-Stand konnte nicht gespeichert werden: [Errno 13] Keine Berechtigung
+    # (`output/` selbst gehörte dem Nutzer – ANLEGEN ging, ÜBERSCHREIBEN nicht.)
+    #
+    # ⚠ NICHT ${UID} schreiben: UID ist eine Shell-Variable (fish/bash) und wird NICHT
+    # exportiert. Compose substituiert sie leer → `user: ":"` → der Container startet nicht.
+    # Deshalb eigene Schlüssel mit Default 1000:1000 (der erste Desktop-Nutzer unter Linux).
+    # Für eine andere uid: HOST_UID/HOST_GID in der .env setzen oder vorher exportieren.
+    user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
+    env_file:
+      - path: .env         # optional: nur nötig, wenn Defaults überschrieben werden
+        required: false
+    environment:
+      DB_HOST: db
+      OSRM_HOST: osrm
+      # uid 1000 hat im Image keinen /etc/passwd-Eintrag. Ohne HOME schlägt jedes
+      # os.path.expanduser("~") fehl (KeyError: 'getpwuid(): uid not found').
+      HOME: /tmp
+      # Sonst legt Python __pycache__/ im Bind-Mount an – die Verzeichnisse aus den alten
+      # root-Läufen sind genau so entstanden.
+      PYTHONDONTWRITEBYTECODE: "1"
+    # BEIDE DIENSTE, NICHT NUR DIE DB. `docker compose run --rm app …` startet die Abhängigkeiten
+    # mit – stand hier nur `db`, lief die Pipeline gegen ein totes OSRM. Auf der Kommandozeile
+    # fiel das nie auf, weil README und run-pipeline.ps1 vorher `up -d db osrm` sagen. Wer die
+    # App aber ÜBER DIE GUI bedient (Knopf „▶ Berechnen"), hat das nie getippt: Der Lauf
+    # scheiterte, und die Oberfläche verwies auf einen Kommandozeilen-Befehl.
+    depends_on:
+      db:
+        condition: service_healthy
+      osrm:
+        condition: service_healthy
+    volumes:
+      - .:/app:z
+    working_dir: /app
+
+volumes:
+  db_data:

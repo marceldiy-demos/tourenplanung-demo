@@ -1,0 +1,12 @@
+.git
+.gitignore
+osrm/*.osm.pbf
+osrm/*.osrm*
+osrm/*.poly
+output/*.pdf
+output/*.html
+output/*.png
+output/report.md
+__pycache__/
+*.pyc
+.venv/

@@ -1,0 +1,6 @@
+# App-Abhängigkeiten (im Docker-Image installiert, nicht auf dem Host).
+ortools>=9.10,<10
+psycopg[binary]>=3.1,<4
+requests>=2.31
+reportlab>=4.0
+openpyxl>=3.1

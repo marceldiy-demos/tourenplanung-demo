@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>__TITLE__</title>
+  <!-- Leaflet lokal, DIREKT eingebettet (kein CDN, keine externen Dateien) →
+       funktioniert browserunabhängig auch als file:// (Firefox blockt sonst
+       Zugriffe über Elternverzeichnisse) und ist 1-Datei-portabel (Windows). -->
+  <style>__LEAFLET_CSS__</style>
+  <style>
+    html, body { height: 100%; margin: 0; }
+    body { display: flex; flex-direction: column; font-family: system-ui, sans-serif; }
+
+    /* Warnbanner bei geometrie_fallback */
+    #warn-banner {
+      background: #b30000; color: #fff; padding: 8px 14px;
+      font-size: 14px; font-weight: 600; text-align: center;
+    }
+    #warn-banner.versteckt { display: none; }
+
+    /* Werkzeugleiste mit Druck-Button */
+    #werkzeugleiste {
+      background: #f4f4f4; border-bottom: 1px solid #ccc;
+      padding: 6px 10px; display: flex; align-items: center; gap: 10px;
+    }
+    #werkzeugleiste h1 { font-size: 15px; margin: 0; font-weight: 700; }
+    #druck-btn {
+      margin-left: auto; padding: 6px 14px; font-size: 14px; cursor: pointer;
+      border: 1px solid #888; border-radius: 4px; background: #fff;
+    }
+    #druck-btn:hover { background: #eaeaea; }
+
+    #karte { flex: 1 1 auto; min-height: 200px; }
+
+    /* Eingebettete Ansicht (die Karte im Arbeitsplatz ist 220 px hoch):
+       Die Kopfzeile kostet dort 43 von 220 px – ein Fünftel der Karte – und trägt
+       nichts bei: Den Titel zeigt die App über dem Kasten, gedruckt wird über die App.
+       Bei niedriger Fensterhöhe bekommt die Karte die Fläche zurück. Im Browser
+       (großes Fenster) bleibt die Kopfzeile unverändert. */
+    @media (max-height: 480px) {
+      #werkzeugleiste { display: none; }
+      #karte { min-height: 0; }
+      #warn-banner { padding: 3px 8px; font-size: 12px; }
+    }
+
+    /* Legende (Leaflet-Control).
+       DECKEND, nicht durchscheinend: Über der Karte lagen bei 0.92 Alpha die
+       Runden-Häkchen blass hinter den Tourzeilen – ein Doppelbild, das man weder
+       lesen noch anklicken konnte.
+       max-height ist nur der Startwert; den echten Deckel misst legendeEinpassen()
+       unten aus dem Platz, der unter dem Runden-Umschalter frei bleibt. */
+    .legende {
+      /* border-box ist hier PFLICHT: bei content-box käme das Padding auf den
+         Deckel OBEN DRAUF (max-height 72 → 88 px hoch), und die Legende schöbe
+         sich genau um diese 16 px wieder in den Umschalter hinein. */
+      box-sizing: border-box;
+      background: #fff; padding: 8px 10px; border-radius: 5px;
+      box-shadow: 0 1px 5px rgba(0,0,0,0.3); font-size: 13px; line-height: 1.5;
+      max-height: 240px; overflow: auto;
+    }
+    .legende h2 { font-size: 13px; margin: 0 0 4px; }
+    .legende .zeile { display: flex; align-items: center; gap: 6px; }
+    .legende .trenner { margin: 6px 0 3px; font-weight: 600; }
+    .legende .linie { width: 20px; height: 0; border-top: 4px solid #000; }
+
+    /* Marker-Symbole (DivIcon). Formen unterscheiden die Stopp-Typen. */
+    .mk { box-sizing: border-box; border: 2px solid #222; box-shadow: 0 0 2px rgba(0,0,0,0.5); }
+    .mk-kunde        { width: 16px; height: 16px; border-radius: 50%; }              /* Kreis  */
+    .mk-depot        { width: 16px; height: 16px; background: #111; border-color:#fff; } /* Quadrat */
+    .mk-sync         { width: 15px; height: 15px; transform: rotate(45deg); }         /* Raute  */
+    .mk-legende-raute{ display:inline-block; width:13px; height:13px; transform: rotate(45deg); border:2px solid #222; }
+    .mk-legende-kreis{ display:inline-block; width:14px; height:14px; border-radius:50%; border:2px solid #222; }
+    .mk-legende-quad { display:inline-block; width:14px; height:14px; background:#111; border:2px solid #fff; outline:1px solid #222; }
+    /* Abdeckungs-Swatch (gestrichelte Grenze des Kartenmaterials) */
+    .abd-swatch { display:inline-block; width:16px; height:12px; border:2px dashed #555; background:rgba(85,85,85,0.10); }
+
+    /* Feste Sync-Farben (unabhängig von der Tourfarbe) */
+    .sync-abgabe  { background: #f58231; }  /* orange */
+    .sync-annahme { background: #4363d8; }  /* blau   */
+
+    .leaflet-popup-content { font-size: 13px; line-height: 1.45; }
+    .leaflet-popup-content b { font-size: 13px; }
+
+    @media print {
+      #werkzeugleiste, #druck-btn { display: none !important; }
+      #warn-banner { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <div id="warn-banner" class="versteckt">
+    Achtung: Mindestens eine Tour nutzt gerade Linien statt Straßenverlauf – Fahrzeiten sind dennoch echt.
+  </div>
+
+  <div id="werkzeugleiste">
+    <h1>__TITLE__</h1>
+    <button id="druck-btn" onclick="window.print()">Als PDF/Bild drucken</button>
+  </div>
+
+  <div id="karte"></div>
+
+  <!-- Leaflet lokal, direkt eingebettet -->
+  <script>__LEAFLET_JS__</script>
+  <script>
+    // Vom Output-Agenten eingespielte Daten (reines mini_tours-Format, um
+    // Anzeige-Felder wie ankunft_hhmm angereichert). NICHT neu rechnen.
+    const DATEN = __DATA__;
+    // Abdeckungsgrenze des geladenen OSRM-Kartenmaterials (GeoJSON-Feature oder null,
+    // falls keine osrm/<extrakt>.poly vorliegt). Nur zur Anzeige.
+    const ABDECKUNG = __COVERAGE__;
+
+    // ---- Hilfsfunktionen -------------------------------------------------
+    function esc(wert) {
+      return String(wert == null ? "" : wert).replace(/[&<>"']/g, function (c) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+      });
+    }
+
+    const TYP_LABEL = {
+      depot: "Depot",
+      kunde: "Kunde",
+      sync_abgabe: "Sync-Punkt (Abgabe)",
+      sync_annahme: "Sync-Punkt (Annahme)"
+    };
+
+    // Baut das DivIcon je nach Stopp-Typ. Kunden erhalten die Tourfarbe,
+    // Sync-Punkte feste Signalfarben, das Depot ein schwarzes Quadrat.
+    function baueIcon(stopp, tourfarbe) {
+      const typ = stopp.stop_typ;
+      let klasse = "mk ";
+      let stil = "";
+      if (typ === "depot") {
+        klasse += "mk-depot";
+      } else if (typ === "sync_abgabe") {
+        klasse += "mk-sync sync-abgabe";
+      } else if (typ === "sync_annahme") {
+        klasse += "mk-sync sync-annahme";
+      } else {
+        klasse += "mk-kunde";
+        stil = "background:" + esc(tourfarbe) + ";";
+      }
+      return L.divIcon({
+        className: "",
+        html: '<div class="' + klasse + '" style="' + stil + '"></div>',
+        iconSize: [18, 18],
+        iconAnchor: [9, 9],
+        popupAnchor: [0, -9]
+      });
+    }
+
+    // Popup-Inhalt: Name, Adresse, Ankunftszeit, Stopp-Typ, Tour/Runde/Fahrer/Fahrzeug.
+    // Runde und Fahrer sind seit dem Runden-Umbau (13.07.2026) die eigentliche Aussage:
+    // Ein Kunde mit Bedarf 3 steht DREIMAL auf der Karte – ohne die Runde weiß niemand,
+    // welche der drei Belieferungen er gerade vor sich hat.
+    function bauePopup(stopp, tour) {
+      const zeit = stopp.ankunft_hhmm ? esc(stopp.ankunft_hhmm) + " Uhr" : "–";
+      const typ = TYP_LABEL[stopp.stop_typ] || esc(stopp.stop_typ);
+      const adresse = stopp.adresse ? "<div>" + esc(stopp.adresse) + "</div>" : "";
+      let runde = "";
+      if (tour.runde) {
+        runde = "<div>Runde <b>" + esc(tour.runde) + "</b>" +
+                (tour.fahrer ? " · " + esc(tour.fahrer) : "") + "</div>";
+      }
+      const prio = stopp.prio ? "<div>Priorität: " + esc(stopp.prio) + "</div>" : "";
+      return (
+        "<b>" + esc(stopp.name || stopp.ref_key || "Stopp") + "</b>" +
+        adresse +
+        '<div style="margin-top:4px">Ankunft: <b>' + zeit + "</b></div>" +
+        "<div>Typ: " + typ + "</div>" +
+        runde +
+        prio +
+        "<div>Tour " + esc(tour.tour_id) + " · Fahrzeug " +
+          esc(tour.vehicle_name || tour.vehicle_id) + "</div>"
+      );
+    }
+
+    // ---- Karte aufbauen --------------------------------------------------
+    const karte = L.map("karte");
+    // WICHTIG: Anfangsansicht SOFORT setzen, bevor irgendein Layer dazukommt.
+    // Ohne View ist die Karte "not loaded"; Leaflet stellt dann jedes addLayer() in eine
+    // Warteschlange. Der Abdeckungs-Layer ist eine LayerGroup (GeoJSON) und stünde dort
+    // VOR dem SVG-Renderer, den erst die erste Polyline anlegt. Beim Abarbeiten der
+    // Schlange fügt die Gruppe ihr Polygon ein, während renderer._bounds noch undefined
+    // ist → "Cannot read properties of undefined (reading 'min')" in Polyline._clipPoints,
+    // mitten in fitBounds. Die Karte blieb leer. Mit gesetzter View läuft addLayer sofort
+    // und in der richtigen Reihenfolge. fitBounds unten korrigiert den Ausschnitt dann.
+    const startPunkt = (DATEN.depot && typeof DATEN.depot.lat === "number")
+      ? [DATEN.depot.lat, DATEN.depot.lon] : [52.5200, 13.4050];
+    karte.setView(startPunkt, 11);
+    // CARTO-Kacheln (OpenStreetMap-Kartendaten). Die OSM-Freiwilligenserver
+    // verlangen seit Neuestem einen Referer-Header, den Browser bei file://
+    // nicht senden (→ 403). CARTO hat diese Pflicht nicht und ist für
+    // eingebettete Karten gedacht. Für einen eigenen Tile-Server hier die URL tauschen.
+    L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png", {
+      subdomains: "abcd",
+      maxZoom: 19,
+      attribution: "© OpenStreetMap-Mitwirkende, © CARTO"
+    }).addTo(karte);
+
+    // ---- Abdeckungs-Layer (Grenze des heruntergeladenen Kartenmaterials) ----
+    // Zuerst hinzugefügt ⇒ liegt UNTER den Routen/Markern. interactive:false, damit
+    // die Fläche keine Marker-Klicks abfängt und nicht selbst anklickbar ist.
+    let abdeckungLayer = null;
+    let abdeckungName = "";
+    if (ABDECKUNG && ABDECKUNG.geometry) {
+      abdeckungName = (ABDECKUNG.properties && ABDECKUNG.properties.name) || "";
+      abdeckungLayer = L.geoJSON(ABDECKUNG, {
+        interactive: false,
+        style: {
+          color: "#555", weight: 2, opacity: 0.7, dashArray: "6 5",
+          fillColor: "#555", fillOpacity: 0.05
+        }
+      }).addTo(karte);
+    }
+
+    const allePunkte = [];
+    const touren = (DATEN && DATEN.touren) || [];
+
+    // ---- Eine Ebene je RUNDE ---------------------------------------------
+    // Die FARBE bleibt an der Tour (13 Touren auf 4 Rundenfarben wären ununterscheidbar).
+    // Die RUNDE wird stattdessen zur schaltbaren Ebene: So kann man Runde 3 allein
+    // einblenden und sieht, wo die Wagen um 11:45 hinfahren. Touren ohne Runde (alte
+    // tours.json) landen in einer Ebene "Touren" – sie verschwinden nie stillschweigend.
+    const rundenEbenen = {};   // runde (Zahl|0) -> L.layerGroup
+    function ebeneFuer(tour) {
+      const r = tour.runde ? Number(tour.runde) : 0;
+      if (!rundenEbenen[r]) {
+        // Die Karte hat oben bereits ein setView() – addTo() greift also sofort und
+        // stellt nichts in Leaflets Warteschlange (siehe Kommentar dort).
+        rundenEbenen[r] = L.layerGroup().addTo(karte);
+      }
+      return rundenEbenen[r];
+    }
+
+    touren.forEach(function (tour) {
+      const ebene = ebeneFuer(tour);
+      // Polyline aus der (evtl. Fallback-)Geometrie in Tourfarbe.
+      if (Array.isArray(tour.geometrie) && tour.geometrie.length > 1) {
+        L.polyline(tour.geometrie, {
+          color: tour.farbe || "#3388ff",
+          weight: 4,
+          opacity: 0.85
+        }).addTo(ebene);
+      }
+      (tour.stopps || []).forEach(function (stopp) {
+        if (typeof stopp.lat !== "number" || typeof stopp.lon !== "number") return;
+        allePunkte.push([stopp.lat, stopp.lon]);
+        L.marker([stopp.lat, stopp.lon], { icon: baueIcon(stopp, tour.farbe) })
+          .addTo(ebene)
+          .bindPopup(bauePopup(stopp, tour));
+      });
+    });
+
+    // Auto-Fit auf alle Stopps, sonst Rückfall auf Depot.
+    if (allePunkte.length > 0) {
+      karte.fitBounds(allePunkte, { padding: [30, 30] });
+    } else if (DATEN.depot && typeof DATEN.depot.lat === "number") {
+      karte.setView([DATEN.depot.lat, DATEN.depot.lon], 12);
+    } else {
+      karte.setView([52.5200, 13.4050], 11);
+    }
+
+    // ---- Warnbanner ------------------------------------------------------
+    if (DATEN.geometrie_fallback) {
+      document.getElementById("warn-banner").classList.remove("versteckt");
+    }
+
+    // ---- Legende ---------------------------------------------------------
+    // UNTEN LINKS, nicht unten rechts. Oben rechts sitzt der Runden-Umschalter – das
+    // EINZIGE Bedienelement der Karte. Bei 30 Touren wurde die Legende 500 px hoch und
+    // wuchs von unten in ihn hinein; halbdurchsichtig, also schimmerten die Häkchen nur
+    // noch durch. Unten links steht sie dem Umschalter diagonal gegenüber und gibt die
+    // ganze rechte Seite frei. (Oben links ist kein Platz: dort stehen die Zoom-Knöpfe,
+    // und 10 + 65 + 10 + 118 px passen in eine 220-px-Karte nicht mehr hinein –
+    // .leaflet-container schneidet ab, was übersteht.)
+    const legende = L.control({ position: "bottomleft" });
+    legende.onAdd = function () {
+      const div = L.DomUtil.create("div", "legende");
+      let html = "<h2>Touren</h2>";
+      touren.forEach(function (tour) {
+        const runde = tour.runde ? "R" + esc(tour.runde) + " · " : "";
+        const fahrer = tour.fahrer ? " · " + esc(tour.fahrer) : "";
+        html +=
+          '<div class="zeile"><span class="linie" style="border-top-color:' +
+          esc(tour.farbe || "#3388ff") + '"></span>' +
+          runde + "Tour " + esc(tour.tour_id) + " · " +
+          esc(tour.vehicle_name || tour.vehicle_id) + fahrer + "</div>";
+      });
+      html += '<div class="trenner">Stopp-Typen</div>';
+      html += '<div class="zeile"><span class="mk-legende-kreis"></span>Kunde (Tourfarbe)</div>';
+      html += '<div class="zeile"><span class="mk-legende-raute sync-abgabe"></span>Sync-Punkt (Abgabe)</div>';
+      html += '<div class="zeile"><span class="mk-legende-raute sync-annahme"></span>Sync-Punkt (Annahme)</div>';
+      html += '<div class="zeile"><span class="mk-legende-quad"></span>Depot</div>';
+      if (abdeckungLayer) {
+        html += '<div class="trenner">Kartenmaterial</div>';
+        html += '<div class="zeile"><span class="abd-swatch"></span>Abdeckung' +
+                (abdeckungName ? " (" + esc(abdeckungName) + ")" : "") + "</div>";
+      }
+      div.innerHTML = html;
+      L.DomEvent.disableClickPropagation(div);
+      return div;
+    };
+    legende.addTo(karte);
+
+    // ---- Umschalter: Runden ein-/ausblenden (+ Abdeckungsgrenze) ---------
+    const schalter = {};
+    Object.keys(rundenEbenen)
+      .map(Number)
+      .sort(function (a, b) { return a - b; })
+      .forEach(function (r) {
+        // Anzahl der Touren und Belieferungen dieser Runde gleich mit ins Etikett.
+        const drin = touren.filter(function (t) {
+          return (t.runde ? Number(t.runde) : 0) === r;
+        });
+        const stopps = drin.reduce(function (n, t) {
+          return n + (t.stopps || []).filter(function (s) {
+            return s.stop_typ === "kunde";
+          }).length;
+        }, 0);
+        const name = r
+          ? "Runde " + r + " (" + drin.length + " Touren · " + stopps + " Belieferungen)"
+          : "Touren ohne Runde (" + drin.length + ")";
+        schalter[name] = rundenEbenen[r];
+      });
+    if (abdeckungLayer) {
+      schalter["Abdeckung" + (abdeckungName ? ": " + esc(abdeckungName) : "")] = abdeckungLayer;
+    }
+    if (Object.keys(schalter).length > 0) {
+      L.control.layers(null, schalter,
+                       { collapsed: false, position: "topright" }).addTo(karte);
+    }
+
+    // ---- Der Legende ihren Platz MESSEN, nicht raten ----------------------
+    // "max-height: 60vh" war ein ANTEIL, kein Deckel: Die Legende belegte bei JEDER
+    // Kartengröße 60 % der Höhe – in der eingebetteten Ansicht (220 px) also fast alles.
+    // Der Runden-Umschalter bekommt seinen Platz ZUERST, weil man mit ihm etwas TUT;
+    // die Legende ist Beschriftung und nimmt, was übrig bleibt. Was nicht mehr
+    // hineinpasst, ist nicht verloren – sie scrollt innen (overflow: auto).
+    // Gemessen wird die WIRKLICHE Unterkante des Umschalters: Kommt eine Runde dazu,
+    // wächst er, und der Deckel zieht von allein nach.
+    const LEGENDE_MAX_PX = 240;  // Deckel auch auf großen Bildschirmen
+    const LEGENDE_MIN_PX = 48;   // darunter bliebe kein lesbarer Rest
+    function legendeEinpassen() {
+      const kasten = document.querySelector("div.legende");
+      const box = document.getElementById("karte");
+      if (!kasten || !box) return;
+      const umschalter = document.querySelector(".leaflet-control-layers");
+      const karteRect = box.getBoundingClientRect();
+      // Unterkante des Umschalters, gerechnet ab Kartenoberkante (0, wenn es ihn nicht gibt).
+      const belegt = umschalter
+        ? umschalter.getBoundingClientRect().bottom - karteRect.top
+        : 0;
+      const frei = karteRect.height - belegt - 20;  // 2 × Leaflet-Rand (je 10 px)
+      kasten.style.maxHeight =
+        Math.max(LEGENDE_MIN_PX, Math.min(LEGENDE_MAX_PX, frei)) + "px";
+    }
+    legendeEinpassen();
+    karte.on("resize", legendeEinpassen);
+  </script>
+</body>
+</html>

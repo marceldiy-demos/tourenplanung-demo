@@ -1,0 +1,419 @@
+{
+  "meta": {
+    "beschreibung": "Mini-Fixture: Depot + 8 Kunden im Runden-Modell (keine Ladekapazität). 'bedarf' = Belieferungen pro Tag (1…4), 'prio' = 1…3. Die szenarien (Split/Sync) sind seit Etappe 1 abgeschaltet und bleiben nur als Struktur-Fixture liegen.",
+    "tour_start_sek": 28800,
+    "haltezeit_sek": 180,
+    "max_tourdauer_sek": 28800,
+    "hinweis_fahrzeiten": "Haversine × 1.4 / 50 km/h – plausibel, nicht OSRM-echt."
+  },
+  "depot": {
+    "key": "depot",
+    "name": "Zentrale (Beispiel)",
+    "adresse": "Gewerbestraße 1, 10115 Musterstadt",
+    "lat": 52.5200,
+    "lon": 13.4050
+  },
+  "vehicles": [
+    {
+      "id": 1,
+      "name": "Klein-1"
+    },
+    {
+      "id": 2,
+      "name": "Mittel-1"
+    },
+    {
+      "id": 3,
+      "name": "Gross-1"
+    }
+  ],
+  "customers": [
+    {
+      "key": "c:1",
+      "id": 1,
+      "name": "Kunde Beispielort A",
+      "strasse": "Musterstr. 12",
+      "plz": "10115",
+      "ort": "Musterstadt",
+      "lat": 52.5115,
+      "lon": 13.3901,
+      "bedarf": 1,
+      "adresse": "Musterstr. 12, 10115 Musterstadt",
+      "prio": 2
+    },
+    {
+      "key": "c:2",
+      "id": 2,
+      "name": "Kunde Beispielort B",
+      "strasse": "Musterstr. 5",
+      "plz": "10115",
+      "ort": "Musterstadt",
+      "lat": 52.5292,
+      "lon": 13.4006,
+      "bedarf": 2,
+      "adresse": "Musterstr. 5, 10115 Musterstadt",
+      "prio": 1
+    },
+    {
+      "key": "c:3",
+      "id": 3,
+      "name": "Kunde Beispielort C",
+      "strasse": "Musterstr. 3",
+      "plz": "10115",
+      "ort": "Musterstadt",
+      "lat": 52.4913,
+      "lon": 13.3946,
+      "bedarf": 1,
+      "adresse": "Musterstr. 3, 10115 Musterstadt",
+      "prio": 3
+    },
+    {
+      "key": "c:4",
+      "id": 4,
+      "name": "Kunde Beispielort D",
+      "strasse": "Musterstr. 9",
+      "plz": "10115",
+      "ort": "Musterstadt",
+      "lat": 52.5207,
+      "lon": 13.4846,
+      "bedarf": 3,
+      "adresse": "Musterstr. 9, 10115 Musterstadt",
+      "prio": 2
+    },
+    {
+      "key": "c:5",
+      "id": 5,
+      "name": "Kunde Beispielort E",
+      "strasse": "Musterstr. 22",
+      "plz": "10115",
+      "ort": "Musterstadt",
+      "lat": 52.5617,
+      "lon": 13.4466,
+      "bedarf": 2,
+      "adresse": "Musterstr. 22, 10115 Musterstadt",
+      "prio": 2
+    },
+    {
+      "key": "c:6",
+      "id": 6,
+      "name": "Kunde Beispielort F",
+      "strasse": "Musterstr. 40",
+      "plz": "10115",
+      "ort": "Musterstadt",
+      "lat": 52.5167,
+      "lon": 13.3276,
+      "bedarf": 1,
+      "adresse": "Musterstr. 40, 10115 Musterstadt",
+      "prio": 2
+    },
+    {
+      "key": "c:7",
+      "id": 7,
+      "name": "Kunde Beispielort G",
+      "strasse": "Musterstr. 7",
+      "plz": "10115",
+      "ort": "Musterstadt",
+      "lat": 52.3927,
+      "lon": 13.5216,
+      "bedarf": 4,
+      "adresse": "Musterstr. 7, 10115 Musterstadt",
+      "prio": 1
+    },
+    {
+      "key": "c:8",
+      "id": 8,
+      "name": "Kunde Beispielort H",
+      "strasse": "Musterstr. 2",
+      "plz": "10115",
+      "ort": "Musterstadt",
+      "lat": 52.5757,
+      "lon": 13.4696,
+      "bedarf": 2,
+      "adresse": "Musterstr. 2, 10115 Musterstadt",
+      "prio": 3
+    }
+  ],
+  "sync_points": [
+    {
+      "key": "s:1",
+      "id": 1,
+      "name": "Übergabepunkt A",
+      "lat": 52.5577,
+      "lon": 13.4416,
+      "menge": 20,
+      "ziel_kunde_key": "c:7"
+    }
+  ],
+  "szenarien": {
+    "split": [
+      {
+        "kunde_key": "c:8",
+        "teil1": 80,
+        "teil2": 80
+      }
+    ],
+    "sync": [
+      {
+        "sync_key": "s:1",
+        "menge": 20,
+        "ziel_kunde_key": "c:7"
+      }
+    ]
+  },
+  "nodes": [
+    "depot",
+    "c:1",
+    "c:2",
+    "c:3",
+    "c:4",
+    "c:5",
+    "c:6",
+    "c:7",
+    "c:8",
+    "s:1"
+  ],
+  "durations_sek": [
+    [
+      0,
+      144,
+      108,
+      330,
+      576,
+      556,
+      561,
+      1658,
+      780,
+      499
+    ],
+    [
+      144,
+      0,
+      212,
+      229,
+      692,
+      695,
+      456,
+      1637,
+      921,
+      638
+    ],
+    [
+      108,
+      212,
+      0,
+      427,
+      615,
+      493,
+      546,
+      1763,
+      722,
+      436
+    ],
+    [
+      330,
+      229,
+      427,
+      0,
+      730,
+      874,
+      562,
+      1438,
+      1091,
+      818
+    ],
+    [
+      576,
+      692,
+      615,
+      730,
+      0,
+      535,
+      1137,
+      1460,
+      626,
+      518
+    ],
+    [
+      556,
+      695,
+      493,
+      874,
+      535,
+      0,
+      998,
+      1971,
+      229,
+      58
+    ],
+    [
+      561,
+      456,
+      546,
+      562,
+      1137,
+      998,
+      0,
+      1977,
+      1221,
+      944
+    ],
+    [
+      1658,
+      1637,
+      1763,
+      1438,
+      1460,
+      1971,
+      1977,
+      0,
+      2085,
+      1938
+    ],
+    [
+      780,
+      921,
+      722,
+      1091,
+      626,
+      229,
+      1221,
+      2085,
+      0,
+      286
+    ],
+    [
+      499,
+      638,
+      436,
+      818,
+      518,
+      58,
+      944,
+      1938,
+      286,
+      0
+    ]
+  ],
+  "distanzen_m": [
+    [
+      0,
+      1998,
+      1499,
+      4589,
+      8000,
+      7720,
+      7796,
+      23030,
+      10830,
+      6925
+    ],
+    [
+      1998,
+      0,
+      2951,
+      3177,
+      9605,
+      9659,
+      6334,
+      22741,
+      12793,
+      8860
+    ],
+    [
+      1499,
+      2951,
+      0,
+      5931,
+      8544,
+      6852,
+      7590,
+      24490,
+      10021,
+      6054
+    ],
+    [
+      4589,
+      3177,
+      5931,
+      0,
+      10139,
+      12141,
+      7810,
+      19976,
+      15146,
+      11365
+    ],
+    [
+      8000,
+      9605,
+      8544,
+      10139,
+      0,
+      7437,
+      15791,
+      20271,
+      8694,
+      7200
+    ],
+    [
+      7720,
+      9659,
+      6852,
+      12141,
+      7437,
+      0,
+      13856,
+      27369,
+      3175,
+      800
+    ],
+    [
+      7796,
+      6334,
+      7590,
+      7810,
+      15791,
+      13856,
+      0,
+      27455,
+      16964,
+      13111
+    ],
+    [
+      23030,
+      22741,
+      24490,
+      19976,
+      20271,
+      27369,
+      27455,
+      0,
+      28964,
+      26917
+    ],
+    [
+      10830,
+      12793,
+      10021,
+      15146,
+      8694,
+      3175,
+      16964,
+      28964,
+      0,
+      3969
+    ],
+    [
+      6925,
+      8860,
+      6054,
+      11365,
+      7200,
+      800,
+      13111,
+      26917,
+      3969,
+      0
+    ]
+  ]
+}

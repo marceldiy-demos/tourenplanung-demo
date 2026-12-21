@@ -1,0 +1,50 @@
+# Umgebung / Secrets
+.env
+
+# Reale/abgeleitete Daten NIEMALS committen (per Skript reproduzierbar).
+# Im Repo liegen nur anonyme Beispieldaten in daten/*.csv.
+daten/geocache.json
+daten/fahrer.csv
+data-agent/adressen_region.json
+
+# OSRM-Kartendaten (groß, per Skript reproduzierbar)
+osrm/*.osm.pbf
+osrm/*.osrm*
+osrm/*.poly
+
+# Generierte Ausgaben
+output/*.pdf
+output/*.html
+output/*.png
+output/*.json
+output/*.csv
+output/report.md
+output/ansicht/
+output/backups/
+output/varianten/
+output/fahrer-dokumente/
+output/design-varianten/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+
+# Lokale Screenshots / Notizen (nicht Teil des Projekts)
+/Fehler.png
+
+# DB-Volume (falls je als Bind-Mount)
+db_data/
+
+# OSRM-Profile: nur das Liefer-Profil gehört ins Repo.
+# lib/ und car.lua werden von osrm_prepare.sh aus dem gepinnten Image geholt.
+osrm/profiles/lib/
+osrm/profiles/car.lua
+osrm/profiles/probe.lua
+
+# Sicherungskopien der Stammdaten (die GUI schreibt automatisch)
+daten/*.csv.bak
+
+# Das Kartenmaterial-Paket für den Arbeitsplatz (aus osrm/ gebaut – reproduzierbar).
+output/kartenmaterial/

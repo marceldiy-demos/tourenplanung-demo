@@ -1,0 +1,24 @@
+<svg viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3d8cee"/>
+      <stop offset="1" stop-color="#1b58a6"/>
+    </linearGradient>
+  </defs>
+  <!-- Hintergrund -->
+  <rect x="6" y="6" width="244" height="244" rx="54" fill="url(#bg)"/>
+  <!-- Route Depot -> Zwischenstopp -> Ziel -->
+  <path d="M64 198 C 92 150, 118 188, 140 150 C 158 118, 176 130, 196 118"
+        fill="none" stroke="#ffffff" stroke-width="12"
+        stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Depot (Start) -->
+  <rect x="49" y="183" width="31" height="31" rx="8" fill="#ffffff"/>
+  <rect x="60" y="194" width="9" height="9" rx="2" fill="#1b58a6"/>
+  <!-- Zwischenstopp -->
+  <circle cx="118" cy="171" r="13" fill="#ffffff"/>
+  <circle cx="118" cy="171" r="5.5" fill="#1b58a6"/>
+  <!-- Ziel-Pin -->
+  <path d="M196 40 c-21 0 -38 17 -38 38 c0 28 38 62 38 62 c0 0 38 -34 38 -62 c0 -21 -17 -38 -38 -38 z"
+        fill="#ffffff"/>
+  <circle cx="196" cy="78" r="14" fill="#1b58a6"/>
+</svg>

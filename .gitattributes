@@ -1,0 +1,14 @@
+# Zeilenenden.
+#
+# WARUM DAS HIER STEHT: Die Windows-Skripte werden auf einem LINUX-Rechner geschrieben und
+# landen mit reinen LF-Enden im Repo. `git checkout` liefert sie unter Windows dann genauso
+# aus – und cmd.exe arbeitet Batch-Dateien mit LF-Enden nicht zuverlässig ab: Ausgerechnet
+# `goto` und `:sprungmarken` brechen dabei, und zwar lautlos und schwer auffindbar.
+# scripts/start-gui.bat ist der eine Doppelklick, mit dem der Arbeitsplatz startet. Sie muss
+# CRLF haben, egal auf welchem Rechner sie entstanden ist.
+*.bat  text eol=crlf
+*.ps1  text eol=crlf
+
+# Alles andere bleibt LF – der Container ist Linux.
+*.sh   text eol=lf
+*.py   text eol=lf
