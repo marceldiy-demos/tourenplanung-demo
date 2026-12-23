@@ -234,3 +234,11 @@ GUI pflegen oder aus Excel importieren.
 MIT-Lizenz (siehe [`LICENSE`](LICENSE)). Verwendete
 Open-Source-Komponenten stehen unter ihren jeweiligen Lizenzen. Kartendaten
 © OpenStreetMap-Mitwirkende (ODbL), Basemap-Kacheln © CARTO.
+
+Die MIT-Bedingungen gelten nur für die eigenen Werkanteile. Drittkomponenten:
+
+- Google OR-Tools – Apache License 2.0
+- OSRM (osrm-backend) – BSD 2-Clause
+- Qt / PySide6 – LGPL v3
+- PostgreSQL / PostGIS – PostgreSQL License
+- Leaflet – BSD 2-Clause

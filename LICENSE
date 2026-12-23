@@ -19,16 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
-Verwendete Open-Source-Komponenten
-----------------------------------
-Diese Software nutzt folgende Drittkomponenten unter deren jeweiligen Lizenzen; die
-obigen Bedingungen gelten nur für die eigenen Werkanteile von MarcelDIY:
-
-  - Google OR-Tools .............. Apache License 2.0
-  - OSRM (osrm-backend) .......... BSD 2-Clause
-  - Qt / PySide6 ................. LGPL v3
-  - PostgreSQL / PostGIS ......... PostgreSQL License
-  - Leaflet ...................... BSD 2-Clause
-  - Kartendaten .................. © OpenStreetMap-Mitwirkende (ODbL)
-  - Basemap-Kacheln .............. © CARTO
